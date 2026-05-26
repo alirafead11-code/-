@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رسالة حب - أطيافي</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a0010, #000);
+            height: 100vh;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* الخلفية المتحركة */
+        .bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* الورود */
+        .rose {
+            position: absolute;
+            font-size: 35px;
+            animation: tornado linear infinite;
+            filter: drop-shadow(0 0 10px #ff0066);
+        }
+
+        /* إعصار الورود */
+        @keyframes tornado {
+            0% {
+                transform: rotate(0deg) translateX(0) translateY(120vh) scale(0.5);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: rotate(1080deg) translateX(calc(var(--x) * 1px)) translateY(-140vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* القلب النابض */
+        .heart {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #ff0055;
+            transform: rotate(45deg);
+            top: 50%;
+            left: 50%;
+            margin-left: -150px;
+            margin-top: -150px;
+            animation: pulse 2s infinite;
+            filter: blur(1px) drop-shadow(0 0 50px #ff0055);
+            opacity: .15;
+        }
+
+            .heart::before,
+            .heart::after {
+                content: "";
+                position: absolute;
+                width: 300px;
+                height: 300px;
+                background: #ff0055;
+                border-radius: 50%;
+            }
+
+            .heart::before {
+                top: -150px;
+                left: 0;
+            }
+
+            .heart::after {
+                left: -150px;
+                top: 0;
+            }
+
+        @keyframes pulse {
+            0%,100% {
+                transform: rotate(45deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(45deg) scale(1.15);
+            }
+        }
+
+        /* النص */
+        .text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            animation: showText 3s ease forwards;
+            animation-delay: 5s;
+        }
+
+            .text h1 {
+                color: #fff;
+                font-size: 110px;
+                font-weight: 900;
+                text-shadow: 0 0 20px #ff0080, 0 0 40px #ff0080, 0 0 80px #ff0080, 0 0 120px #ff0080;
+                animation: glow 2s infinite alternate;
+            }
+
+            /* سطر الحب */
+            .text p {
+                margin-top: 20px;
+                color: #ffd6e8;
+                font-size: 28px;
+                letter-spacing: 3px;
+                animation: float 3s ease-in-out infinite;
+            }
+
+        /* ظهور النص */
+        @keyframes showText {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* توهج */
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #ff0080, 0 0 30px #ff0080, 0 0 60px #ff0080;
+            }
+
+            to {
+                text-shadow: 0 0 30px #ff4da6, 0 0 60px #ff4da6, 0 0 120px #ff4da6;
+            }
+        }
+
+        /* حركة خفيفة */
+        @keyframes float {
+            0%,100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* نجوم */
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%,100% {
+                opacity: .2;
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(2);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg" id="bg"></div>
+
+    <div class="heart"></div>
+
+    <div class="text">
+        <h1>أطيافي</h1>
+        <p>عيونج بحر، وكل ما أضيع
+ألكه بضحكتج ألف طريق
+وصوتج إذا مرّ بقلبي
+يهدّي التعب والضيق
+مو بس أحبج…
+أحس الدنيا بدونج
+مثل وردة بلا رحيق
+وكل نبضة بداخلي
+تنطق اسمج
+بلا تفكير… وبلا تعليق 🌹</p>
+    </div>
+
+    <script>
+        const bg = document.getElementById("bg");
+
+        /* إنشاء الورود */
+        for (let i = 0; i < 180; i++) {
+
+            const rose = document.createElement("div");
+            rose.classList.add("rose");
+
+            rose.innerHTML = ["🌹", "💖", "✨", "🌸"][Math.floor(Math.random() * 4)];
+
+            rose.style.left = Math.random() * 100 + "vw";
+
+            rose.style.setProperty('--x',
+                (Math.random() - 0.5) * 600
+            );
+
+            rose.style.animationDuration =
+                (4 + Math.random() * 6) + "s";
+
+            rose.style.animationDelay =
+                Math.random() * 5 + "s";
+
+            rose.style.fontSize =
+                (20 + Math.random() * 50) + "px";
+
+            bg.appendChild(rose);
+        }
+
+        /* النجوم */
+        for (let i = 0; i < 120; i++) {
+
+            const star = document.createElement("div");
+            star.classList.add("star");
+
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.top = Math.random() * 100 + "vh";
+
+            star.style.animationDelay =
+                Math.random() * 3 + "s";
+
+            bg.appendChild(star);
+        }
+    </script>
+
+</body>
+</html>
